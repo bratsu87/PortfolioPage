@@ -46,7 +46,9 @@ def api(path, method="GET", data=None):
 
 def published():
     with urllib.request.build_opener(NoRedirect).open(
-            SITE + "/" + FILE + "?check=" + str(time.time_ns()), timeout=12) as res:
+            urllib.request.Request(SITE + "/" + FILE + "?check=" + str(time.time_ns()),
+                headers={"User-Agent": "PortfolioMetrics/1.0 (+https://brandontsueda.com/)",
+                         "Accept": "application/json", "Cache-Control": "no-cache"}), timeout=12) as res:
         return releases(res.read(8192))
 
 
