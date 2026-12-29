@@ -1,0 +1,51 @@
+name: Maintain portfolio beacon
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+    inputs:
+      rollback:
+        description: Revoke the newest fallback and restore the previous version
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: portfolio-beacon
+  cancel-in-progress: false
+jobs:
+  verify:
+    permissions:
+      contents: read
+    if: github.ref == 'refs/heads/main' && !inputs.rollback
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    outputs:
+      digest: ${{ steps.browser.outputs.digest }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/verify"
+          "$RUNNER_TEMP/verify/bin/pip" install --quiet playwright==1.55.0
+      - id: browser
+        run: '"$RUNNER_TEMP/verify/bin/python" scripts/check_beacon.py'
+  publish:
+    needs: verify
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && (needs.verify.result == 'success' || inputs.rollback)
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: python3 scripts/validate_site.py
+      - run: python3 scripts/test_beacon.py
+      - run: python3 scripts/publish_beacon.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE: ${{ needs.verify.outputs.digest }}
+          ROLLBACK: ${{ inputs.rollback || false }}
