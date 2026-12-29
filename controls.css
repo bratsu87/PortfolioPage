@@ -1,0 +1,14 @@
+.nav-controls { display:flex; gap:.4rem; align-items:center }
+.nav-controls button { border:1px solid var(--line); border-radius:10px; background:transparent; color:inherit; padding:0 .7rem; height:40px; cursor:pointer; font:inherit }
+.nav-controls button:first-child {font-size:1.25rem;line-height:1}
+.nav-controls button+button {display:none;font-size:.9rem}
+[hidden]{display:none!important}
+@media(max-width:900px){
+  .nav-controls button+button {display:block}
+  .nav-controls+nav:not(.expanded) {display:none}
+  .nav-controls+nav.expanded {display:grid;grid-template-columns:1fr 1fr;width:100%;gap:.4rem;flex-basis:100%;margin:0;overflow:visible}
+  .nav-controls+nav.expanded a {white-space:normal;text-align:left;padding:.65rem;font-size:.95rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}

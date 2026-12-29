@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.brandontsueda.com/sitemap.xml
+Sitemap: https://brandontsueda.com/sitemap.xml

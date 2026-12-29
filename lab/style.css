@@ -25,3 +25,55 @@ details>summary{cursor:pointer;font-size:13px;color:var(--green)}details[open]>s
 .sample-range{display:block;min-width:0;width:100%;padding:0;margin:24px 0;accent-color:var(--green)}.sample-reading{border:1px solid var(--line);border-radius:10px;padding:20px;background:#0c1724}.sample-reading>span{color:var(--muted);font-size:12px}.sample-reading strong{display:block;font-size:30px;font-weight:600;margin:10px 0}.sample-reading strong small{font-size:14px;color:var(--muted)}.sample-reading p{margin:0}.row{overflow-wrap:anywhere}.reading{line-height:1.8}
 @media(max-width:1100px){.explorer-layout{grid-template-columns:1fr}.relationship-panel{position:static}.hero{padding:28px}}
 @media(max-width:720px){.challenge{grid-template-columns:1fr;gap:20px}.node-grid{gap:8px}.asset-node{padding:12px 10px}.asset-node strong{font-size:12px}.card-head{flex-wrap:wrap}.hero{padding:24px}.journey-step{padding:16px}.topbar>span{max-width:46%}.page-heading h1{font-size:30px}.relationship-panel{padding:20px}.map-legend{gap:8px}.row{flex-wrap:wrap}input,select{min-width:0}.forecast{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+.sidebar {overflow-y:auto}
+.nav-controls {margin-top:1rem}
+.guide {position:sticky;top:0;z-index:4;background:var(--panel);border-bottom:2px solid var(--green);padding:.75rem 4%;max-height:42dvh;overflow:auto}
+.guide-head,.guide-buttons,.guide-options {display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.guide-head {justify-content:space-between}
+.guide-options {margin-top:.6rem}
+.guide-step p {margin:.25rem 0 .5rem}
+.guide-buttons button:last-child {margin-left:auto}
+.guided {outline:2px solid var(--green);outline-offset:4px;scroll-margin-top:35vh}
+body:has(.guide:not([hidden])) main * {scroll-margin-top:42vh}
+@media(max-width:900px){
+  .sidebar {position:relative;width:100%;padding:14px 16px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .sidebar .brand {font-size:14px}
+  .side-label,.side-bottom {display:none}
+  .shell {margin-left:0}
+  .nav-controls {margin:0}
+  .topbar {font-size:.8rem;flex-wrap:wrap;gap:.4rem;align-items:center;padding:10px 16px}
+  .topbar>div {gap:.75rem}
+  .topbar .quiet {font-size:.82rem}
+  .guide-buttons,.guide-options {gap:.65rem}
+  .guide-buttons button {font-size:.85rem}
+  .guide .btn {padding:.5rem .75rem}
+  .guide p {font-size:.9rem}
+  .hero .actions {flex-wrap:wrap}
+  .asset-node strong,.small,.tagline {font-size:.83rem}
+}
+:root[data-theme=light] {
+ color-scheme:light;--bg:#f5f8fc;--panel:#fff;--panel2:#eef5fb;--line:#bbcdda;--ink:#11283b;--muted:#42576b;--green:#096149;--blue:#125f9c;--yellow:#804500;--red:#993431
+}
+[data-theme=light] :is(.topbar,.sidebar,.hero,.card,.stat,.hero-art div,.evidence,.notice,.choice,.pill,.module-icon,.steps span,.asset-node,.journey-step,.sample-reading,.relationship-panel,.btn,.kev-item,.forecast div,.empty,nav a.active,nav a:hover,dialog,select,input,.challenge,.row,.legend,.node-group,.map-legend,.toolbar,.step,.panel,.table-wrap,th,td) {
+  background:var(--panel);color:var(--ink);border-color:var(--line)
+}
+[data-theme=light] :is(.btn.primary,.mark,nav a.active) {background:var(--green);color:white}
+[data-theme=light] :is(.eyebrow,.accent,.quiet,.small,.tagline,.go,.side-label,.side-bottom,.journey-number,.page-heading p,.muted,.hero p,.hero h2,.stat strong,.stat span,.card p,.card h2,footer,.brand small) {color:var(--muted)}
+[data-theme=light] :is(.pill,.eyebrow,.accent,.go,.journey-number) {color:var(--green)}
+[data-theme=light] :is(.chosen,.asset-node.selected,.pill) {background:#ddf4ed;border-color:var(--green)}
+[data-theme=light] .amber {color:var(--yellow);background:#fff0d8}
+[data-theme=light] body {background:var(--bg)}
+[data-theme=light] :is(.map-layer h3,.node-type,.tech-tags span,.map-legend,.side-bottom a) {color:var(--muted)}
+[data-theme=light] .dependency-link {background:var(--panel2)}
+[data-theme=light] .asset-node.impacted {background:#fff0d8;border-color:var(--yellow)}
+[data-theme=light] .asset-node.failed {background:#ffe2e5;border-color:var(--red)}
+[data-theme=light] .diagram rect {fill:var(--panel2)}
+[data-theme=light] .diagram text {fill:var(--ink)}
+.guide .quiet,#guide-open,#reset {min-height:38px;font-size:.9rem}
+.guide-buttons {gap:.6rem}
+.guide .quiet {padding:.25rem}
+@media(max-width:720px){
+  .page-heading p:not(.eyebrow),.card p:not(.eyebrow),.hero p:not(.eyebrow) {font-size:.94rem}
+  .node-type,.map-layer h3,.pill {font-size:.7rem;white-space:normal}
+}

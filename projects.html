@@ -9,15 +9,17 @@
   <meta property="og:description" content="Infrastructure, cybersecurity, analytics, and development projects." />
   <meta property="og:url" content="https://brandontsueda.com/projects.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://www.brandontsueda.com/Assets/Professional_Headshot.jpg" />
+  <meta property="og:image" content="https://brandontsueda.com/Assets/Professional_Headshot.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="canonical" href="https://www.brandontsueda.com/projects.html" />
+  <link rel="canonical" href="https://brandontsueda.com/projects.html" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20260913" />
+  <link rel="stylesheet" href="controls.css"><script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css?v=20261229" />
 <script src="https://analytics.bratsuprime.com/api/script.js" data-site-id="1" defer></script></head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
     <a class="brand" href="index.html">Brandon Tsueda</a>
     <nav aria-label="Main navigation">
@@ -30,28 +32,177 @@
     </nav>
   </header>
 
-  <main>
-    <section class="page-hero">
-      <p class="eyebrow">Selected Work</p>
-      <h1>Projects &amp; interactive lab</h1>
-      <p>
-        Explore browser-based networking and security demonstrations, followed by selected infrastructure,
-        automation, and software projects. The project labels distinguish personal infrastructure,
-        independent development, and academic work.
-      </p>
+  <main id="main">
+    <section class="project-intro">
+      <p class="eyebrow">Selected work</p>
+      <h1>Projects &amp; experiments</h1>
+      <p>My homelab is where I test ideas before I rely on them. <a href="lab/">Explore the lab →</a></p>
+      <a class="text-link" href="#interactive-lab">Try the networking and security tools ↓</a>
     </section>
-
-    <section class="content-card" aria-labelledby="homelab-showcase-title">
-      <p class="eyebrow">Explore My Lab</p>
-      <h2 id="homelab-showcase-title">Step inside the infrastructure.</h2>
-      <p>Explore a public-safe representation of my homelab: application and media/AI hosts,
-        service inventory, an interactive infrastructure map, Bratsu SecureOps incident workflows,
-        live isolated service checks, and the weather and KEV intelligence dashboard.</p>
-      <p>Live sandbox telemetry and public feeds are distinguished from simulated incidents and
-        curated infrastructure records. No production accounts or network details are exposed.</p>
-      <div class="inline-actions"><a class="button primary" href="lab/">Launch interactive homelab →</a></div>
+    <div id="filters" aria-label="Filter projects" role="group"></div>
+    <section class="project-grid featured-projects" aria-label="Project collection">
+      <article id="secureops" data-group="Operations" class="project-card featured">
+        <div class="project-icon"><i class="bi bi-shield-check"></i></div>
+        <p class="project-type">Independent development · In progress</p>
+        <h2>Bratsu SecureOps</h2>
+        <p>
+          An independent development project exploring managed IT and cybersecurity workflows for small
+          businesses. Currently running in production as my own infrastructure monitoring platform, it
+          brings together asset visibility, security findings, and guided remediation.
+        </p>
+        <div class="tech-badges">
+          <span>Cybersecurity</span><span>Managed IT</span><span>AI</span><span>Automation</span><span>Operations</span>
+        </div>
+        <div class="inline-actions">
+          <button class="modal-button secondary" type="button" data-modal-target="secureops-modal">Read case study</button>
+        </div>
+      </article>
+      <article id="homelab" data-group="Operations" class="project-card featured">
+        <div class="project-icon"><i class="bi bi-hdd-rack"></i></div>
+        <p class="project-type">Personal infrastructure</p>
+        <h2>Proxmox Homelab Infrastructure</h2>
+        <p>
+          Personal infrastructure using Proxmox, Linux containers, virtual machines, DNS, remote access,
+          monitoring, and backups. Used to host services and test maintenance and recovery procedures.
+        </p>
+        <div class="tech-badges">
+          <span>Proxmox</span><span>Linux</span><span>Docker</span><span>Nginx</span><span>Tailscale</span>
+        </div>
+        <div class="inline-actions">
+          <button class="modal-button secondary" type="button" data-modal-target="homelab-modal">Read case study</button>
+        </div>
+      </article>
+      <article id="ai" data-group="AI" class="project-card">
+        <div class="project-icon"><i class="bi bi-cpu"></i></div>
+        <p class="project-type">Personal AI infrastructure</p>
+        <h2>Bratsu Agent &amp; Nemo-Claw</h2>
+        <p>
+          Private agent environment spanning local infrastructure and an MSI AI workstation.
+          Designed for persistent project context, tool-assisted operations, secure remote access,
+          and recoverable automation.
+        </p>
+        <div class="tech-badges">
+          <span>AI Agents</span><span>Local-First</span><span>Proxmox</span><span>Windows</span><span>Security</span>
+        </div>
+        <div class="inline-actions">
+          <button class="modal-button secondary" type="button" data-modal-target="ai-modal">Read case study</button>
+        </div>
+      </article>
+      <article id="observability" data-group="Operations" class="project-card featured">
+        <div class="project-icon"><i class="bi bi-activity"></i></div>
+        <p class="project-type">Personal monitoring project</p>
+        <h2>Homelab Observability Platform</h2>
+        <p>
+          Fleet monitoring built around Prometheus and Grafana with host-level CPU, memory, disk,
+          network, GPU, service availability, and local-readiness views. Alerting is tied to
+          service dependencies to support fault investigation and recovery checks.
+        </p>
+        <div class="tech-badges">
+          <span>Prometheus</span><span>Grafana</span><span>Exporters</span><span>Alerting</span><span>Telemetry</span>
+        </div>
+        <div class="inline-actions">
+          <button class="modal-button secondary" type="button" data-modal-target="observability-modal">Read case study</button>
+        </div>
+      </article>
+      <article id="ansible" data-group="Automation" class="project-card featured">
+        <div class="project-icon"><i class="bi bi-play-btn"></i></div>
+        <p class="project-type">Personal infrastructure project</p>
+        <h2>Ansible Touchscreen Console</h2>
+        <p>
+          Raspberry Pi 5 control surface for running categorized infrastructure playbooks,
+          following execution in real time, stopping unsafe runs, and reviewing clear completion
+          outcomes across Linux and Windows systems.
+        </p>
+        <div class="tech-badges">
+          <span>Ansible</span><span>Docker</span><span>Raspberry Pi</span><span>Linux</span><span>Windows</span>
+        </div>
+        <div class="inline-actions">
+          <button class="modal-button secondary" type="button" data-modal-target="ansible-modal">Read case study</button>
+        </div>
+      </article>
+      <article id="media" data-group="Automation" class="project-card">
+        <div class="project-icon"><i class="bi bi-broadcast"></i></div>
+        <p class="project-type">Personal automation project</p>
+        <h2>Media Update Broadcaster</h2>
+        <p>
+          Notification workflow for broadcasting media update status to Discord and local channels.
+          Structured around reusable configuration, clear logging, and operational visibility.
+        </p>
+        <div class="tech-badges">
+          <span>Python</span><span>Discord Webhook</span><span>Automation</span><span>Logging</span>
+        </div>
+        <div class="inline-actions">
+          <button class="modal-button secondary" type="button" data-modal-target="media-modal">Details</button>
+          <a href="https://github.com/bratsu87/media-update-broadcaster" class="text-link" target="_blank" rel="noopener noreferrer">Repository</a>
+        </div>
+      </article>
+      <article id="context" data-group="Software" class="project-card featured">
+        <div class="project-icon"><i class="bi bi-window-stack"></i></div>
+        <p class="project-type">Independent software project</p>
+        <h2>Context Window</h2>
+        <p>
+          Next.js and Electron knowledge-capture app for saving project context, extracted notes,
+          and reusable work history. Designed to reduce repeated discovery across coding,
+          infrastructure, and documentation projects.
+        </p>
+        <div class="tech-badges">
+          <span>Next.js</span><span>TypeScript</span><span>Electron</span><span>Local Data</span>
+        </div>
+        <div class="inline-actions">
+          <button class="modal-button secondary" type="button" data-modal-target="context-modal">Details</button>
+          <a href="https://github.com/bratsu87/context-window" class="text-link" target="_blank" rel="noopener noreferrer">Repository</a>
+        </div>
+      </article>
+      <article id="class" data-group="Software" class="project-card">
+        <div class="project-icon"><i class="bi bi-journal-text"></i></div>
+        <p class="project-type">Independent software project</p>
+        <h2>Class Instruction Condenser</h2>
+        <p>
+          Desktop utility that condenses long class instructions into practical task briefs.
+          Built for faster academic workflow intake while preserving deliverables, requirements,
+          and grading-sensitive details.
+        </p>
+        <div class="tech-badges">
+          <span>Python</span><span>Tkinter</span><span>Testing</span><span>Desktop App</span>
+        </div>
+        <div class="inline-actions">
+          <button class="modal-button secondary" type="button" data-modal-target="class-modal">Details</button>
+          <a href="https://github.com/bratsu87/ClassInstructionCondenser" class="text-link" target="_blank" rel="noopener noreferrer">Repository</a>
+        </div>
+      </article>
+      <article id="analytics" data-group="Academic" class="project-card">
+        <div class="project-icon"><i class="bi bi-bar-chart-line"></i></div>
+        <p class="project-type">Academic project</p>
+        <h2>Business Analytics Site</h2>
+        <p>
+          Analytics site presenting process analysis, operations analysis, decision analysis,
+          and Power BI-style dashboard thinking in a clean web format.
+        </p>
+        <div class="tech-badges">
+          <span>Power BI</span><span>HTML</span><span>Process Analysis</span><span>BI</span>
+        </div>
+        <div class="inline-actions">
+          <button class="modal-button secondary" type="button" data-modal-target="analytics-modal">Details</button>
+          <a href="business-analytics-site.html" class="text-link">Project page</a>
+        </div>
+      </article>
+      <article id="story" data-group="Creative" class="project-card">
+        <div class="project-icon"><i class="bi bi-window"></i></div>
+        <p class="project-type">Independent software project</p>
+        <h2>Story Generator</h2>
+        <p>
+          Modernized C# Windows Forms application for generating short custom stories with genre-aware
+          templates, audio controls, copy support, and text export capability.
+        </p>
+        <div class="tech-badges">
+          <span>C#</span><span>Windows Forms</span><span>.NET 8</span>
+        </div>
+        <div class="inline-actions">
+          <button class="modal-button secondary" type="button" data-modal-target="story-modal">Details</button>
+          <a href="story-generator.html" class="text-link">Project page</a>
+        </div>
+      </article>
     </section>
-
     <section class="interactive-section" id="interactive-lab" aria-labelledby="interactive-title">
       <div class="section-heading category-heading">
         <p class="eyebrow">Interactive Lab</p>
@@ -67,7 +218,7 @@
           <div class="tech-badges"><span>Local-Only</span><span>Security</span><span>JavaScript</span></div>
           <div class="inline-actions">
             <button class="modal-button primary" type="button" data-modal-target="password-modal">Launch tool</button>
-            <a href="https://github.com/BrandonTsueda/PasswordChecker" class="text-link" target="_blank" rel="noopener noreferrer">Repository</a>
+            <a href="https://github.com/bratsu87/PasswordChecker" class="text-link" target="_blank" rel="noopener noreferrer">Repository</a>
           </div>
         </article>
 
@@ -92,183 +243,6 @@
         </article>
       </div>
     </section>
-    <div class="section-heading project-list-heading">
-      <p class="eyebrow">Selected work</p>
-      <h2>Infrastructure, automation, and software</h2>
-    </div>
-    <section class="project-grid featured-projects">
-      <article class="project-card featured">
-        <div class="project-icon"><i class="bi bi-shield-check"></i></div>
-        <p class="project-type">Independent development · In progress</p>
-        <h2>Bratsu SecureOps</h2>
-        <p>
-          An independent development project exploring managed IT and cybersecurity workflows for small
-          businesses. Currently running in production as my own infrastructure monitoring platform, it
-          brings together asset visibility, security findings, and guided remediation.
-        </p>
-        <div class="tech-badges">
-          <span>Cybersecurity</span><span>Managed IT</span><span>AI</span><span>Automation</span><span>Operations</span>
-        </div>
-        <div class="inline-actions">
-          <button class="modal-button secondary" type="button" data-modal-target="secureops-modal">Details</button>
-        </div>
-      </article>
-
-      <article class="project-card featured">
-        <div class="project-icon"><i class="bi bi-window-stack"></i></div>
-        <p class="project-type">Independent software project</p>
-        <h2>Context Window</h2>
-        <p>
-          Next.js and Electron knowledge-capture app for saving project context, extracted notes,
-          and reusable work history. Designed to reduce repeated discovery across coding,
-          infrastructure, and documentation projects.
-        </p>
-        <div class="tech-badges">
-          <span>Next.js</span><span>TypeScript</span><span>Electron</span><span>Local Data</span>
-        </div>
-        <div class="inline-actions">
-          <button class="modal-button secondary" type="button" data-modal-target="context-modal">Details</button>
-          <a href="https://github.com/BrandonTsueda/context-window" class="text-link" target="_blank" rel="noopener noreferrer">Repository</a>
-        </div>
-      </article>
-
-      <article class="project-card featured">
-        <div class="project-icon"><i class="bi bi-hdd-rack"></i></div>
-        <p class="project-type">Personal infrastructure</p>
-        <h2>Proxmox Homelab Infrastructure</h2>
-        <p>
-          Personal infrastructure using Proxmox, Linux containers, virtual machines, DNS, remote access,
-          monitoring, and backups. Used to host services and test maintenance and recovery procedures.
-        </p>
-        <div class="tech-badges">
-          <span>Proxmox</span><span>Linux</span><span>Docker</span><span>Nginx</span><span>Tailscale</span>
-        </div>
-        <div class="inline-actions">
-          <button class="modal-button secondary" type="button" data-modal-target="homelab-modal">Details</button>
-        </div>
-      </article>
-
-      <article class="project-card">
-        <div class="project-icon"><i class="bi bi-journal-text"></i></div>
-        <p class="project-type">Independent software project</p>
-        <h2>Class Instruction Condenser</h2>
-        <p>
-          Desktop utility that condenses long class instructions into practical task briefs.
-          Built for faster academic workflow intake while preserving deliverables, requirements,
-          and grading-sensitive details.
-        </p>
-        <div class="tech-badges">
-          <span>Python</span><span>Tkinter</span><span>Testing</span><span>Desktop App</span>
-        </div>
-        <div class="inline-actions">
-          <button class="modal-button secondary" type="button" data-modal-target="class-modal">Details</button>
-          <a href="https://github.com/BrandonTsueda/ClassInstructionCondenser" class="text-link" target="_blank" rel="noopener noreferrer">Repository</a>
-        </div>
-      </article>
-
-      <article class="project-card">
-        <div class="project-icon"><i class="bi bi-broadcast"></i></div>
-        <p class="project-type">Personal automation project</p>
-        <h2>Media Update Broadcaster</h2>
-        <p>
-          Notification workflow for broadcasting media update status to Discord and local channels.
-          Structured around reusable configuration, clear logging, and operational visibility.
-        </p>
-        <div class="tech-badges">
-          <span>Python</span><span>Discord Webhook</span><span>Automation</span><span>Logging</span>
-        </div>
-        <div class="inline-actions">
-          <button class="modal-button secondary" type="button" data-modal-target="media-modal">Details</button>
-          <a href="https://github.com/BrandonTsueda/media-update-broadcaster" class="text-link" target="_blank" rel="noopener noreferrer">Repository</a>
-        </div>
-      </article>
-
-      <article class="project-card">
-        <div class="project-icon"><i class="bi bi-cpu"></i></div>
-        <p class="project-type">Personal AI infrastructure</p>
-        <h2>Bratsu Agent &amp; Nemo-Claw</h2>
-        <p>
-          Private agent environment spanning local infrastructure and an MSI AI workstation.
-          Designed for persistent project context, tool-assisted operations, secure remote access,
-          and recoverable automation.
-        </p>
-        <div class="tech-badges">
-          <span>AI Agents</span><span>Local-First</span><span>Proxmox</span><span>Windows</span><span>Security</span>
-        </div>
-        <div class="inline-actions">
-          <button class="modal-button secondary" type="button" data-modal-target="ai-modal">Details</button>
-        </div>
-      </article>
-
-      <article class="project-card featured">
-        <div class="project-icon"><i class="bi bi-play-btn"></i></div>
-        <p class="project-type">Personal infrastructure project</p>
-        <h2>Ansible Touchscreen Console</h2>
-        <p>
-          Raspberry Pi 5 control surface for running categorized infrastructure playbooks,
-          following execution in real time, stopping unsafe runs, and reviewing clear completion
-          outcomes across Linux and Windows systems.
-        </p>
-        <div class="tech-badges">
-          <span>Ansible</span><span>Docker</span><span>Raspberry Pi</span><span>Linux</span><span>Windows</span>
-        </div>
-        <div class="inline-actions">
-          <button class="modal-button secondary" type="button" data-modal-target="ansible-modal">Details</button>
-        </div>
-      </article>
-
-      <article class="project-card featured">
-        <div class="project-icon"><i class="bi bi-activity"></i></div>
-        <p class="project-type">Personal monitoring project</p>
-        <h2>Homelab Observability Platform</h2>
-        <p>
-          Fleet monitoring built around Prometheus and Grafana with host-level CPU, memory, disk,
-          network, GPU, service availability, and local-readiness views. Alerting is tied to
-          service dependencies to support fault investigation and recovery checks.
-        </p>
-        <div class="tech-badges">
-          <span>Prometheus</span><span>Grafana</span><span>Exporters</span><span>Alerting</span><span>Telemetry</span>
-        </div>
-        <div class="inline-actions">
-          <button class="modal-button secondary" type="button" data-modal-target="observability-modal">Details</button>
-        </div>
-      </article>
-
-      <article class="project-card">
-        <div class="project-icon"><i class="bi bi-bar-chart-line"></i></div>
-        <p class="project-type">Academic project</p>
-        <h2>Business Analytics Site</h2>
-        <p>
-          Analytics site presenting process analysis, operations analysis, decision analysis,
-          and Power BI-style dashboard thinking in a clean web format.
-        </p>
-        <div class="tech-badges">
-          <span>Power BI</span><span>HTML</span><span>Process Analysis</span><span>BI</span>
-        </div>
-        <div class="inline-actions">
-          <button class="modal-button secondary" type="button" data-modal-target="analytics-modal">Details</button>
-          <a href="business-analytics-site.html" class="text-link">Project page</a>
-        </div>
-      </article>
-
-      <article class="project-card">
-        <div class="project-icon"><i class="bi bi-window"></i></div>
-        <p class="project-type">Independent software project</p>
-        <h2>Story Generator</h2>
-        <p>
-          Modernized C# Windows Forms application for generating short custom stories with genre-aware
-          templates, audio controls, copy support, and text export capability.
-        </p>
-        <div class="tech-badges">
-          <span>C#</span><span>Windows Forms</span><span>.NET 8</span>
-        </div>
-        <div class="inline-actions">
-          <button class="modal-button secondary" type="button" data-modal-target="story-modal">Details</button>
-          <a href="story-generator.html" class="text-link">Project page</a>
-        </div>
-      </article>
-    </section>
-
   </main>
 
   <dialog class="detail-modal" id="secureops-modal" aria-labelledby="secureops-title">
@@ -278,7 +252,11 @@
         <button class="modal-close" type="button" aria-label="Close dialog"><i class="bi bi-x-lg"></i></button>
       </div>
       <div class="modal-body">
-        <p>An independent development project exploring managed IT and cybersecurity workflows for small businesses. I run it in production today as my own infrastructure monitoring platform, and the design brings together asset visibility, security findings, and guided remediation.</p>
+        <h3>The problem</h3><p>An alert alone doesn’t tell me whether an endpoint or its monitoring agent failed.</p>
+        <h3>My approach</h3><p>I pair the finding with asset context and verification criteria. In the heartbeat scenario, the web check still passes.</p>
+        <h3>What changed</h3><p>You can test a diagnosis, review the response and export a simulated incident record.</p>
+        <a class="button primary" href="lab/#secureops">Explore in the lab →</a>
+
         <div class="architecture-flow" aria-label="Bratsu SecureOps architecture">
           <span>Managed endpoints</span><i class="bi bi-arrow-right"></i><span>SecureOps control plane</span><i class="bi bi-arrow-right"></i><span>Evidence &amp; remediation</span>
         </div>
@@ -305,7 +283,7 @@
           <li>Useful for coding, incident notes, and career-material drafting.</li>
         </ul>
         <div class="modal-actions">
-          <a class="button primary" href="https://github.com/BrandonTsueda/context-window" target="_blank" rel="noopener noreferrer">View repository</a>
+          <a class="button primary" href="https://github.com/bratsu87/context-window" target="_blank" rel="noopener noreferrer">View repository</a>
         </div>
       </div>
     </div>
@@ -318,7 +296,11 @@
         <button class="modal-close" type="button" aria-label="Close dialog"><i class="bi bi-x-lg"></i></button>
       </div>
       <div class="modal-body">
-        <p>I maintain a personal infrastructure environment with Proxmox, Debian, LXCs, Docker, reverse proxying, DNS, VPN access, monitoring, AI services, and media automation. I use it to investigate service failures, test configuration changes, and practice recovery procedures.</p>
+        <h3>The problem</h3><p>When several services go quiet together, I want to know what they share.</p>
+        <h3>My approach</h3><p>I separate application workloads from media and AI, then map their shared storage and monitoring dependencies.</p>
+        <h3>What changed</h3><p>I can trace an affected service back to its host. The public map lets you model a failure without touching a running machine.</p>
+        <a class="button primary" href="lab/#topology">Explore in the lab →</a>
+
         <ul>
           <li>Services are treated as living systems with uptime, access, backup, and recovery concerns.</li>
           <li>Monitoring and automation projects are tested against real hosts and containers.</li>
@@ -342,7 +324,7 @@
           <li>Designed for private local use rather than sending coursework to a cloud service.</li>
         </ul>
         <div class="modal-actions">
-          <a class="button primary" href="https://github.com/BrandonTsueda/ClassInstructionCondenser" target="_blank" rel="noopener noreferrer">View repository</a>
+          <a class="button primary" href="https://github.com/bratsu87/ClassInstructionCondenser" target="_blank" rel="noopener noreferrer">View repository</a>
         </div>
       </div>
     </div>
@@ -362,7 +344,7 @@
           <li>Built with deployment in mind for lightweight homelab hosting.</li>
         </ul>
         <div class="modal-actions">
-          <a class="button primary" href="https://github.com/BrandonTsueda/media-update-broadcaster" target="_blank" rel="noopener noreferrer">View repository</a>
+          <a class="button primary" href="https://github.com/bratsu87/media-update-broadcaster" target="_blank" rel="noopener noreferrer">View repository</a>
         </div>
       </div>
     </div>
@@ -387,7 +369,7 @@
           <ul class="check-list" id="password-checks" aria-label="Password checks"></ul>
         </form>
         <div class="modal-actions">
-          <a class="button secondary" href="https://github.com/BrandonTsueda/PasswordChecker" target="_blank" rel="noopener noreferrer">View full repository</a>
+          <a class="button secondary" href="https://github.com/bratsu87/PasswordChecker" target="_blank" rel="noopener noreferrer">View full repository</a>
         </div>
       </div>
     </div>
@@ -443,7 +425,11 @@
         <button class="modal-close" type="button" aria-label="Close dialog"><i class="bi bi-x-lg"></i></button>
       </div>
       <div class="modal-body">
-        <p>A private agent environment that connects project context, operational tools, and local infrastructure across a Proxmox-hosted control plane and MSI AI workstation.</p>
+        <h3>The problem</h3><p>A long project can lose its history between sessions.</p>
+        <h3>My approach</h3><p>I keep context on infrastructure I manage and separate the workstation from persistent services. That gives me control over access and leaves recovery in my hands.</p>
+        <h3>What changed</h3><p>The lab inventory shows where AI workloads fit alongside other services. Private conversations and tools stay outside the demo.</p>
+        <a class="button primary" href="lab/#inventory">Explore in the lab →</a>
+
         <div class="architecture-flow" aria-label="Bratsu Agent architecture">
           <span>Project context</span><i class="bi bi-arrow-right"></i><span>Agent control plane</span><i class="bi bi-arrow-right"></i><span>MSI &amp; homelab tools</span>
         </div>
@@ -463,7 +449,11 @@
         <button class="modal-close" type="button" aria-label="Close dialog"><i class="bi bi-x-lg"></i></button>
       </div>
       <div class="modal-body">
-        <p>A purpose-built Raspberry Pi 5 interface that turns infrastructure playbooks into a touch-friendly operational control surface.</p>
+        <h3>The problem</h3><p>Starting a playbook is easy. Knowing what it will touch takes more care.</p>
+        <h3>My approach</h3><p>I built a Raspberry Pi touchscreen console that groups playbooks by task and keeps execution output visible.</p>
+        <h3>What changed</h3><p>I can stop a run and review its outcome. The browser simulation walks through scope, preview and verification.</p>
+        <a class="button primary" href="lab/#automation">Explore in the lab →</a>
+
         <div class="architecture-flow" aria-label="Ansible console architecture">
           <span>Touch console</span><i class="bi bi-arrow-right"></i><span>Ansible runner</span><i class="bi bi-arrow-right"></i><span>Managed fleet</span>
         </div>
@@ -483,7 +473,11 @@
         <button class="modal-close" type="button" aria-label="Close dialog"><i class="bi bi-x-lg"></i></button>
       </div>
       <div class="modal-body">
-        <p>A practical monitoring platform for understanding host health, service reachability, performance trends, and local readiness across a mixed homelab fleet.</p>
+        <h3>The problem</h3><p>A passing HTTP check can hide a workload that has stopped progressing.</p>
+        <h3>My approach</h3><p>I look at service availability alongside resource use and workload counters. The public lab isolates the sample services from my own fleet.</p>
+        <h3>What changed</h3><p>The inspector lets you compare measured response times with transaction counts when the collector is available.</p>
+        <a class="button primary" href="lab/#monitoring">Explore in the lab →</a>
+
         <div class="architecture-flow" aria-label="Observability platform architecture">
           <span>Fleet exporters</span><i class="bi bi-arrow-right"></i><span>Prometheus</span><i class="bi bi-arrow-right"></i><span>Grafana &amp; alerts</span>
         </div>
@@ -531,7 +525,7 @@
     <p>&copy; 2026 Brandon Tsueda. All Rights Reserved.</p>
   </footer>
 
-  <script src="site.js?v=20260913"></script>
+  <script src="site.js?v=20261229"></script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"dcf90111c0e843958d2950df8522c101"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

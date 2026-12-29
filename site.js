@@ -270,3 +270,27 @@ nextScenario?.addEventListener("click", () => {
 });
 
 renderScenario();
+
+const filters = document.querySelector('#filters');
+if (filters) {
+  const cards = [...document.querySelectorAll('[data-group]')];
+  for (const group of new Set(['All', ...cards.map(card => card.dataset.group)])) {
+    const button = document.createElement('button');
+    button.textContent = group;
+    button.setAttribute('aria-pressed', String(group === 'All'));
+    button.onclick = () => {
+      for (const other of filters.children) other.setAttribute('aria-pressed', String(other === button));
+      for (const card of cards) card.hidden = group !== 'All' && card.dataset.group !== group;
+    };
+    filters.append(button);
+  }
+  function showLinkedCase() {
+    const card = cards.find(item => '#' + item.id === location.hash);
+    if (!card) return;
+    if (card.hidden) filters.firstChild.click();
+    card.scrollIntoView({block:'center'});
+    card.querySelector('[data-modal-target]').click();
+  }
+  window.addEventListener('hashchange', showLinkedCase);
+  showLinkedCase();
+}
